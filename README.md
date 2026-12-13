@@ -2,72 +2,93 @@
 
 **Stock-based production and sales management for Medieval Dynasty.**
 
-[![Version](https://img.shields.io/badge/version-0.9.0%20beta-orange)](#release-status)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/UwUSeeler/dynasty-production-manager/total)](https://github.com/UwUSeeler/dynasty-production-manager/releases)
 
-Spend less time adjusting production intensities. Tell your villagers how many items you want to keep in storage, rather than calculating how many they should produce per day.
+Spend less time adjusting production intensities and more time building your dynasty.
 
-For example, set a target of 20 stone axes. Production runs when the village has fewer than 20 and pauses when the target is reached. For market stalls, set a reserve of 10 axes to sell surplus stock instead.
+Instead of calculating how many items your villagers should produce per day, simply specify how many items you want to keep in storage. Dynasty Production Manager automatically adjusts production based on your village's stock and priorities.
 
 ## Features
 
-- **Stock targets:** Automatically manage native production intensity based on village stock.
-- **Sales reserves:** Sell surplus goods through native market stalls.
-- **Four priority levels:** P1 is highest; eligible assignments in the highest available tier share the building's intensity.
-- **Seasonal management:** Separate settings for all four seasons when seasonal management is enabled.
-- **Copy & paste:** Transfer assignments, targets/reserves, priorities and seasonal settings between compatible buildings.
-- **Native management UI:** Work directly in the game's existing menus, with status messages explaining why an assignment is waiting.
-- **Automatic persistence:** Settings are stored alongside the mod, linked to the native save identity.
-- **Mostly event-driven:** Inventory events drive updates, with bounded timed checks for reconciliation and retries.
+- **Stock-based production:** Set a target stock for each assignment. Production starts when more items are needed and pauses when the target is reached.
+- **Automatic surplus sales:** Set a stock reserve for each market stall assignment to sell surplus goods while keeping supplies for your village.
+- **Production and sales priorities:** Use four priority levels (P1–P4) to determine which eligible assignments are handled first.
+- **Seasonal management:** Configure individual targets, reserves and priorities for each season when seasonal management is enabled.
+- **Copy & paste settings:** Transfer assignments and their settings between compatible buildings without configuring everything again.
+- **Improved assignment statuses:** See why an assignment is running, waiting or unable to continue.
+- **Native UI integration:** Manage everything directly through the existing in-game management menus.
+- **Automatic saving:** Your settings are saved automatically and restored when loading the corresponding game save.
 
-The mod uses the game's own production and trade systems. It does not generate free resources, bypass crafting requirements or increase the game's maximum production intensity.
+The mod uses the game's native production and trading systems. It does not generate free resources, bypass crafting requirements or increase the game's maximum production intensity.
 
-## Release status
+## How it works
 
-**0.9.0 — public beta.** The underlying features have been tested in single-player during development. This renamed distribution needs a final in-game check. Back up your game saves before installing. Multiplayer is not supported or validated yet.
+For example, set a target of **20 stone axes** in a smithy. Your villagers produce axes when the village has fewer than 20 and pause that assignment once the target is reached.
 
-| Component | Tested development environment |
+At a market stall, set a sales reserve of **10 stone axes**. The stall sells surplus axes when the stock exceeds 10 and stops selling them when the reserve is reached. A reserve of zero allows all available stock to be sold.
+
+Priorities allow essential supplies to take precedence over less important goods. Eligible assignments in the highest available priority tier share the building's production or sales intensity.
+
+## Clearer production and sales statuses
+
+The vanilla management interface does not always make it obvious why an assignment is paused. Dynasty Production Manager makes these reasons easier to understand, so you can distinguish between a completed stock target, a higher-priority assignment and an actual production problem.
+
+| Status | Meaning |
 | --- | --- |
-| Medieval Dynasty | 2.7.0.5 |
-| Unreal Engine | 4.27 |
-| UE4SS | 4.0.0, Git SHA `30afe5ff` |
-| Platform | Steam / Windows |
-| Single-player | Tested in development |
-| Multiplayer, other storefronts | Not validated |
+| **Producing** | The assignment is actively producing goods. |
+| **Selling** | The market stall is actively selling goods. |
+| **Target reached** | The desired stock level has been reached. No additional production is currently needed. |
+| **Reserve reached** | The available stock is at or below the sales reserve. There is no surplus to sell. |
+| **Waiting for P1 / P2 / P3** | Eligible assignments with a higher priority are being handled first. |
+| **Missing resources** | The required resources are unavailable. |
+| **Missing tools** | The required tools are unavailable. |
+| **No workers** | No workers are available for production. |
+| **No animals** | The animals required for the assignment are unavailable. |
+| **Paused** | The assignment is paused for another reason. |
+
+Native error messages and status colors are preserved. The mod uses the actual game state to display whether an assignment is running, rather than assuming that a demand for items means production has started.
 
 ## Installation
 
-1. Install a compatible [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) build. The tested build is listed above.
-2. Download `DynastyProductionManager-v0.9.0.zip` from this repository's **Releases** section (not the automatic source-code ZIP).
-3. Extract `DynastyProductionManager` into the UE4SS `Mods` directory, keeping `Scripts`, `Saves` and `enabled.txt` intact.
-4. Start the game, load a save and allow initial building discovery to finish.
+1. Download the latest available **UE4SS 4.x** build from the [official UE4SS releases page](https://github.com/UE4SS-RE/RE-UE4SS/releases) and install it according to the UE4SS instructions. If a newer build causes issues, refer to the tested configuration in the installation guide.
+2. Download the newest available `DynastyProductionManager-v*.zip` mod archive from the [Dynasty Production Manager releases page](https://github.com/UwUSeeler/dynasty-production-manager/releases). Do not download the automatically generated source-code archives.
+3. With the game closed, extract the `DynastyProductionManager` folder into your UE4SS `Mods` directory.
+4. Make sure the folder structure looks like this:
 
-See [installation and migration](docs/INSTALLATION.md) for directory examples and upgrading from development builds.
+   ```text
+   Mods/
+   └── DynastyProductionManager/
+       ├── enabled.txt
+       ├── Scripts/
+       │   └── main.lua
+       └── Saves/
+   ```
 
-## Controls
+5. Start Medieval Dynasty, load your save and open the management menu after the mod has initialized.
 
-| Control | Action |
-| --- | --- |
-| Native Edit Assignments | Add or remove recipes using the game's controls |
-| F | Enter/leave target or reserve editing as indicated by the UI |
-| A / D | Decrease / increase by 1 |
-| Shift + A / D | Decrease / increase by 10 |
-| Ctrl + A / D | Decrease / increase by 100 |
-| P | Cycle priority P1–P4 |
-| Copy Settings / Paste Settings | Click to copy or replace compatible building settings |
+Back up your game saves before installing. When updating the mod, close the game and preserve the `Saves` folder to keep your existing production settings.
 
-A reserve of zero permits selling all available stock. Copy/paste uses an in-memory clipboard and skips unavailable recipes; it does not transfer workers, inventory or production progress. Save the game normally to preserve native assignments and seasonal mode.
+For detailed instructions, tested versions and upgrading from previous development builds, see the [installation guide](docs/INSTALLATION.md).
 
-## Limitations
+## Compatibility and limitations
 
-- Stock targets and reserves are not absolute caps: in-flight crafting, native batched sales and other inventory changes can cross them.
-- Multiplayer and other storefronts have not been validated. Mods changing the same production/UI functions may conflict.
-- Native UE4SS crashes cannot be caught reliably by Lua. Game updates may break reflected functions.
-- Restart the game when switching saves or worlds. Back up both native saves and the mod's `Saves` folder.
-- Removing the mod leaves the last native settings saved by the game; it does not restore old intensities.
+- Single-player on Windows (Steam) has been tested. Multiplayer is not currently supported; other storefronts have not been validated.
+- Stock targets and sales reserves are not absolute limits. In-progress crafting, native batched sales and other inventory changes may cause stock to cross the configured thresholds.
+- Other mods that modify production, trading or the same management interface may conflict. Game and UE4SS updates may also affect compatibility.
+- Restart the game when switching saves or worlds.
+- Removing the mod leaves the last native production settings saved by the game in place. These can be adjusted manually after removal.
 
-See [troubleshooting](docs/TROUBLESHOOTING.md), [architecture](docs/ARCHITECTURE.md), [changelog](CHANGELOG.md) and [contributing](CONTRIBUTING.md).
+## Documentation and feedback
+
+- [Installation and updates](docs/INSTALLATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+
+Found a bug or have a suggestion? Please use the [GitHub Issues](https://github.com/UwUSeeler/dynasty-production-manager/issues) page. Include the relevant game, UE4SS and mod versions when reporting a problem.
 
 ## License
 
-[MIT](LICENSE). Unofficial fan-made mod; not affiliated with the developers or publishers of Medieval Dynasty. UE4SS and game files are not included.
+[MIT](LICENSE). Dynasty Production Manager is an unofficial fan-made mod and is not affiliated with the developers or publishers of Medieval Dynasty. UE4SS and game files are not included.
