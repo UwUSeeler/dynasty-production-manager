@@ -1,0 +1,16 @@
+name: Offline tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - run: find DynastyProductionManager/Scripts tests -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
+      - run: python3 tests/run_tests.py

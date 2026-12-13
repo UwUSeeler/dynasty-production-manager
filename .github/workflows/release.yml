@@ -1,0 +1,29 @@
+name: Build and publish release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - run: find DynastyProductionManager/Scripts tests -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
+      - run: python3 tests/run_tests.py
+      - run: python3 tools/build_release.py --tag "$GITHUB_REF_NAME"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$GITHUB_REF_NAME" "dist/DynastyProductionManager-${GITHUB_REF_NAME}.zip" --verify-tag --title "Dynasty Production Manager ${GITHUB_REF_NAME}" --notes-file CHANGELOG.md "${args[@]}"
