@@ -3,14 +3,8 @@ description: Suggest an improvement to production management
 title: "[Feature] "
 body:
   - type: textarea
-    id: problem
+    id: suggestion
     attributes:
-      label: What problem would this solve?
-    validations:
-      required: true
-  - type: textarea
-    id: proposal
-    attributes:
-      label: Proposed behavior
+      label: What would you like to improve and why?
     validations:
       required: true

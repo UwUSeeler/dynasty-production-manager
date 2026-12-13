@@ -1,29 +1,22 @@
 name: Bug report
-description: Report a reproducible problem
+description: Report a problem with the mod
 title: "[Bug] "
 body:
   - type: input
     id: versions
     attributes:
-      label: Game, UE4SS (including SHA), and mod versions
-      placeholder: "2.7.0.5 / 4.0.0 (30afe5ff) / 0.9.0"
+      label: Game, UE4SS and mod versions
+      placeholder: "Include the UE4SS build or commit if known"
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Reproduction steps and expected / actual behavior
+      label: What happened and how can it be reproduced?
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Relevant log excerpt and other mods
-      description: Remove personal identifiers, paths and secrets. Do not attach full dumps or game files.
-  - type: checkboxes
-    id: checks
-    attributes:
-      label: Checks
-      options:
-        - label: I checked the installation guide and known limitations.
-          required: true
+      label: Relevant log excerpt and other mods (optional)
+      description: Remove personal information and secrets. Do not upload full dumps or game files.

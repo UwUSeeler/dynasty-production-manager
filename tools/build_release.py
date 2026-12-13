@@ -23,5 +23,5 @@ with ZipFile(out, 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:
             raise SystemExit(f'Unexpected file: {path}')
         archive.write(path, path.relative_to(root).as_posix())
     archive.write(root / 'LICENSE', 'DynastyProductionManager/LICENSE')
-    archive.write(root / 'docs/INSTALLATION.md', 'DynastyProductionManager/INSTALLATION.md')
+    archive.write(root / 'README.md', 'DynastyProductionManager/README.md')
 print(out)

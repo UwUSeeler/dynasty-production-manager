@@ -1,4 +1,4 @@
-# Dynasty Production Manager 0.9.0
+# Dynasty Production Manager — Architecture
 
 The game remains authoritative for production, trade, assignments and inventory.
 The mod owns target stock, sales reserves and priority groups. It calculates
@@ -103,3 +103,24 @@ status, clipboard rollback and click routing, event thresholds, and scheduler
 idle work. They are never imported by the mod entry point. In-game verification
 of hook delivery, module loading in UE4SS, widget behavior and actual
 performance is still required. Test with a separate game save.
+
+## Local tests and releases
+
+From the repository root, with Python 3 and Lua 5.4 installed:
+
+```sh
+python tests/run_tests.py
+python tools/build_release.py
+```
+
+For a new release, update `VERSION` in `Scripts/ps_config.lua` under the mod
+folder and add the changelog entry. Run the tests and verify installation and
+upgrades in game. Push a matching `vX.Y.Z` tag to trigger release packaging and
+publication. Versions below 1.0.0 and tags with a pre-release suffix are marked
+as pre-releases. The version-independent README does not need updating.
+
+Keep the native save and the mod's `Saves` directory when testing upgrades.
+For old private development builds, disable the old mod folder and copy its
+sidecar JSON files (including backups) into the new mod's `Saves` directory.
+Never run two builds at once. For diagnostics, set `LOG_LEVEL` to `DEBUG` in
+`ps_config.lua` with the game closed; use `INFO` for normal play.
