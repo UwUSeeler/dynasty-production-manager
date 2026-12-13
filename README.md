@@ -4,6 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/UwUSeeler/dynasty-production-manager/total)](https://github.com/UwUSeeler/dynasty-production-manager/releases)
+[![Download latest version](https://img.shields.io/github/v/release/UwUSeeler/dynasty-production-manager?label=Download&color=brightgreen&style=flat)](https://github.com/UwUSeeler/dynasty-production-manager/releases/latest/download/DynastyProductionManager.zip)
 
 Spend less time adjusting production intensities and more time building your dynasty. Instead of calculating how many items your villagers should produce per day, simply set how many items you want to keep in storage. The mod automatically adjusts production and sales using the game's native mechanics.
 
@@ -40,7 +41,7 @@ Native error messages and status colors are preserved.
 ## Installation
 
 1. Download and install the latest **UE4SS 4.x** build from the [official UE4SS releases page](https://github.com/UE4SS-RE/RE-UE4SS/releases).
-2. Download the newest available `DynastyProductionManager-v*.zip` from the [mod releases page](https://github.com/UwUSeeler/dynasty-production-manager/releases), not the source-code archive.
+2. Download the newest available `DynastyProductionManager.zip` from the [mod releases page](https://github.com/UwUSeeler/dynasty-production-manager/releases), not the source-code archive.
 3. With the game closed, extract the `DynastyProductionManager` folder into your UE4SS `Mods` directory:
 
    ```text

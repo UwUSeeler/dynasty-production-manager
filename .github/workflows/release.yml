@@ -23,7 +23,17 @@ jobs:
         shell: bash
         run: |
           args=()
-          if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
             args+=(--prerelease)
+          else
+            args+=(--latest)
           fi
-          gh release create "$GITHUB_REF_NAME" "dist/DynastyProductionManager-${GITHUB_REF_NAME}.zip" --verify-tag --title "Dynasty Production Manager ${GITHUB_REF_NAME}" --notes-file CHANGELOG.md "${args[@]}"
+
+          cp "dist/DynastyProductionManager-${GITHUB_REF_NAME}.zip" \
+            "dist/DynastyProductionManager.zip"
+
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/DynastyProductionManager.zip" \
+            --verify-tag \
+            --title "Dynasty Production Manager ${GITHUB_REF_NAME}" \
+            --notes-file CHANGELOG.md "${args[@]}"  
