@@ -7,7 +7,7 @@
 
 Spend less time adjusting production intensities and more time building your dynasty. Instead of calculating how many items your villagers should produce per day, simply set how many items you want to keep in storage. The mod automatically adjusts production and sales using the game's native mechanics.
 
-<!-- Optional: add a screenshot or GIF of the production management menu here. -->
+![Stock-based production management](docs/images/production.gif)
 
 ## Features
 
@@ -35,7 +35,7 @@ The vanilla management menu does not always make it obvious why production has s
 
 Native error messages and status colors are preserved.
 
-<!-- Optional: add a screenshot showing different assignment statuses here. -->
+![Production priorities and assignment statuses](docs/images/priorities.png)
 
 ## Installation
 
